@@ -10,6 +10,8 @@ ConectaFacil/
 ├── index.html
 ├── estilos.css
 ├── README.md
+├── archivos
+├── img/
 └── js/
     ├── app.js
     ├── proxy.js
