@@ -1,4 +1,14 @@
-class AlmacenReal {
+
+class AlmacenContactos {
+    leer()          { throw new Error("AlmacenContactos.leer() debe implementarse"); }
+    guardar(lista)  { throw new Error("AlmacenContactos.guardar() debe implementarse"); }
+}
+
+class Navegador {
+    abrir(url)      { throw new Error("Navegador.abrir() debe implementarse"); }
+}
+
+class AlmacenReal extends AlmacenContactos {
     leer() {
         return JSON.parse(localStorage.getItem("contactos") || "[]");
     }
@@ -8,8 +18,9 @@ class AlmacenReal {
     }
 }
 
-class AlmacenProxy {
+class AlmacenProxy extends AlmacenContactos {
     constructor() {
+        super();
         this.real = new AlmacenReal();
     }
 
@@ -69,14 +80,15 @@ class AlmacenProxy {
     }
 }
 
-class NavegadorReal {
+class NavegadorReal extends Navegador {
     abrir(url) {
         window.open(url, "_blank", "noopener,noreferrer");
     }
 }
 
-class NavegadorProxy {
+class NavegadorProxy extends Navegador {
     constructor() {
+        super();
         this.real = new NavegadorReal();
     }
 
@@ -104,3 +116,4 @@ class NavegadorProxy {
         return null;
     }
 }
+
