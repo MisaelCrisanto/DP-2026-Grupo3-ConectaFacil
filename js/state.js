@@ -1,7 +1,32 @@
-class EstadoCreando {
+
+class EstadoFormulario {
+    constructor(titulo, boton) {
+        if (new.target === EstadoFormulario) {
+            throw new Error("EstadoFormulario es abstracta: usa un estado concreto");
+        }
+        this.titulo = titulo;
+        this.boton = boton;
+    }
+
+    guardar(lista, contacto) {
+        throw new Error(this.constructor.name + " debe implementar guardar()");
+    }
+}
+
+class EstadoMensaje {
     constructor() {
-        this.titulo = "Agregar contacto";
-        this.boton = "Guardar contacto";
+        if (new.target === EstadoMensaje) {
+            throw new Error("EstadoMensaje es abstracta: usa un estado concreto");
+        }
+    }
+
+    vista()    { throw new Error(this.constructor.name + " debe implementar vista()"); }
+    pregunta() { throw new Error(this.constructor.name + " debe implementar pregunta()"); }
+}
+
+class EstadoCreando extends EstadoFormulario {
+    constructor() {
+        super("Agregar contacto", "Guardar contacto");
     }
 
     guardar(lista, contacto) {
@@ -9,11 +34,10 @@ class EstadoCreando {
     }
 }
 
-class EstadoEditando {
+class EstadoEditando extends EstadoFormulario {
     constructor(indice) {
+        super("Editar contacto", "Guardar cambios");
         this.indice = indice;
-        this.titulo = "Editar contacto";
-        this.boton = "Guardar cambios";
     }
 
     guardar(lista, contacto) {
@@ -51,7 +75,7 @@ function escaparTextoHTML(valor) {
     return String(valor).replace(/[&<>"']/g, caracter => mapa[caracter]);
 }
 
-class EstadoEscribiendo {
+class EstadoEscribiendo extends EstadoMensaje {
     vista() {
         return "<p>Escribe un mensaje para revisarlo.</p>";
     }
@@ -61,8 +85,9 @@ class EstadoEscribiendo {
     }
 }
 
-class EstadoRevisando {
+class EstadoRevisando extends EstadoMensaje {
     constructor(sugerencias) {
+        super();
         this.sugerencias = sugerencias;
     }
 
@@ -78,7 +103,7 @@ class EstadoRevisando {
     }
 }
 
-class EstadoListo {
+class EstadoListo extends EstadoMensaje {
     vista() {
         return "<p><strong>Revisión completada.</strong> No se encontraron problemas.</p>";
     }
