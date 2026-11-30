@@ -1,10 +1,3 @@
-INTEGRANTES DE GRUPO: 
-
-1. Misael Alexander Crisanto Barranzuela
-2. Gutiérrez Sernaque Eduard Denilson
-3. Carlos Martin Emilio Rubio Roman
-4. Christopher Xavier nonajulca
-5. Calle calva Bayron Gabriel
 
 # ConectaFácil — Proyecto de Diseño de Patrones
 
