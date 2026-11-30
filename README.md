@@ -10,7 +10,7 @@ ConectaFacil/
 ├── index.html
 ├── estilos.css
 ├── README.md
-├── archivos
+├── docs/
 ├── img/
 └── js/
     ├── app.js
