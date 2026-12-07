@@ -7,7 +7,7 @@ let formulario = null;
 let flujoMensaje = null;
 
 function registrar(texto) {
-    console.log(texto);
+    console.log(`[ConectaFácil] ${texto}`);
 }
 
 function escaparHTML(valor) {
