@@ -114,7 +114,7 @@ function agregarContacto(event) {
     const copia = [...contactos];
 
     try {
-        formulario.estado.guardar(copia, nuevo);
+        formulario.guardar(copia, nuevo);
     } catch (error) {
         alert(error.message);
         return;
