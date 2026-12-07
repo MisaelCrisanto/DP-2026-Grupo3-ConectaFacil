@@ -1,4 +1,4 @@
-
+// Estados concretos que controlan las acciones disponibles en el formulario.
 class EstadoFormulario {
     constructor(titulo, boton) {
         if (new.target === EstadoFormulario) {
@@ -12,7 +12,7 @@ class EstadoFormulario {
         throw new Error(this.constructor.name + " debe implementar guardar()");
     }
 }
-
+// Estados que definen la vista y la confirmación del flujo de mensajes.
 class EstadoMensaje {
     constructor() {
         if (new.target === EstadoMensaje) {
@@ -74,7 +74,7 @@ function escaparTextoHTML(valor) {
     const mapa = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
     return String(valor).replace(/[&<>"']/g, caracter => mapa[caracter]);
 }
-
+// Estado inicial: el usuario todavía no ha escrito un mensaje.
 class EstadoEscribiendo extends EstadoMensaje {
     vista() {
         return "<p>Escribe un mensaje para revisarlo.</p>";
@@ -84,7 +84,7 @@ class EstadoEscribiendo extends EstadoMensaje {
         return null;
     }
 }
-
+// Estado intermedio: se encontraron sugerencias para revisar.
 class EstadoRevisando extends EstadoMensaje {
     constructor(sugerencias) {
         super();
@@ -102,7 +102,7 @@ class EstadoRevisando extends EstadoMensaje {
         return "Todavía hay sugerencias sin atender. ¿Abrir WhatsApp de todos modos?";
     }
 }
-
+// Estado final: el mensaje superó las revisiones.
 class EstadoListo extends EstadoMensaje {
     vista() {
         return "<p><strong>Revisión completada.</strong> No se encontraron problemas.</p>";
