@@ -63,6 +63,10 @@ class FormularioContacto {
         if (boton) boton.textContent = nuevoEstado.boton;
     }
 
+    guardar(lista, contacto) {
+        this.estado.guardar(lista, contacto);
+    }
+
     cancelar() {
         const formulario = document.getElementById("formContacto");
         if (formulario) formulario.reset();
