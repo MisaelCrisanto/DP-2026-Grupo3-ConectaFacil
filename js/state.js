@@ -24,6 +24,7 @@ class EstadoMensaje {
     pregunta() { throw new Error(this.constructor.name + " debe implementar pregunta()"); }
 }
 
+// PATRON STATE - ConcreteState: agrega un contacto nuevo a la lista.
 class EstadoCreando extends EstadoFormulario {
     constructor() {
         super("Agregar contacto", "Guardar contacto");
@@ -34,6 +35,7 @@ class EstadoCreando extends EstadoFormulario {
     }
 }
 
+// PATRON STATE - ConcreteState: reemplaza el contacto que se esta editando.
 class EstadoEditando extends EstadoFormulario {
     constructor(indice) {
         super("Editar contacto", "Guardar cambios");
@@ -48,6 +50,7 @@ class EstadoEditando extends EstadoFormulario {
     }
 }
 
+// PATRON STATE - Context: mantiene el estado actual y delega guardar() en el.
 class FormularioContacto {
     constructor() {
         this.cambiar(new EstadoCreando());
@@ -117,6 +120,7 @@ class EstadoListo extends EstadoMensaje {
     }
 }
 
+// PATRON STATE - Context: analiza el texto y cambia entre los estados del mensaje.
 class FlujoMensaje {
     constructor() {
         this.estado = new EstadoEscribiendo();
