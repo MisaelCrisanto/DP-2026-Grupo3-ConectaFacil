@@ -1,4 +1,4 @@
-
+//Contratos base para el acceso al almacenamiento y la navegación.
 class AlmacenContactos {
     leer()          { throw new Error("AlmacenContactos.leer() debe implementarse"); }
     guardar(lista)  { throw new Error("AlmacenContactos.guardar() debe implementarse"); }
@@ -7,7 +7,7 @@ class AlmacenContactos {
 class Navegador {
     abrir(url)      { throw new Error("Navegador.abrir() debe implementarse"); }
 }
-
+//Implementación real que trabaja directamente con el almacenamiento del navegador.
 class AlmacenReal extends AlmacenContactos {
     leer() {
         return JSON.parse(localStorage.getItem("contactos") || "[]");
@@ -17,7 +17,7 @@ class AlmacenReal extends AlmacenContactos {
         localStorage.setItem("contactos", JSON.stringify(lista));
     }
 }
-
+//Intercepta las operaciones de almacenamiento para validar y controlar los datos.
 class AlmacenProxy extends AlmacenContactos {
     constructor() {
         super();
@@ -79,13 +79,13 @@ class AlmacenProxy extends AlmacenContactos {
         return motivo;
     }
 }
-
+//Implementación real que abre la dirección solicitada en otra pestaña.
 class NavegadorReal extends Navegador {
     abrir(url) {
         window.open(url, "_blank", "noopener,noreferrer");
     }
 }
-
+//Controla las condiciones de navegación antes de delegar la apertura al navegador real.
 class NavegadorProxy extends Navegador {
     constructor() {
         super();
