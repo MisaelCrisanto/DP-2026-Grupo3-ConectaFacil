@@ -9,7 +9,7 @@ Tecnologías: HTML, CSS y JavaScript (sin dependencias).
 | --- | --- |
 | Gutiérrez Sernaque Eduard Denilson | U21322298 |
 | Rubio Roman Carlos Martin Emilio | U24228876 |
-| Nonajulca Christopher Xavier | _(completar)_ |
+| Nonajulca Christopher Xavier ||
 | Crisanto Barranzuela Misael Alexander | U24230925 |
 | Calle Calva Bayron Gabriel | U24256362 |
 
